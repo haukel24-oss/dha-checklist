@@ -238,9 +238,10 @@ const foods=[
  ['소·돼지고기',0,'철분은 좋지만 DHA는 거의 없어요']
 ];
 const ages=[
- ['a0','0~5개월','모유·분유 시기','DHA 하루 200mg','모유와 DHA가 든 분유가 주된 공급원이에요. 보충제는 소아과와 상의한 뒤에 시작하세요.'],
- ['a1','6~11개월','이유식 시기','DHA 하루 300mg','익힌 연어 약 30g에 든 양이에요. 이유식에 등푸른 생선을 조금씩 넣어 주세요.'],
- ['a2','1~5세','유아식 시기','따로 정한 기준 없음','식약처 기준은 6세 미만 유아의 EPA+DHA 충분섭취량을 정하지 않았어요. 등푸른 생선을 주 2회 정도 꾸준히 먹이는 걸 목표로 해 보세요.']
+ ['a0','0~5개월','모유·분유 시기','DHA 하루 100mg','모유와 DHA가 든 분유가 주된 공급원이에요. 보충제는 소아과와 상의한 뒤에 시작하세요.'],
+ ['a1','6~11개월','이유식 시기','DHA 하루 150mg','이유식에 등푸른 생선을 조금씩 넣어 주세요.'],
+ ['a2','1~2세','유아식 시기','EPA+DHA 하루 150mg','등푸른 생선을 주 2회 정도 꾸준히 먹여 주세요.'],
+ ['a3','3~5세','유아식 시기','EPA+DHA 하루 200mg','등푸른 생선을 주 2회 정도 꾸준히 먹여 주세요.']
 ];
 const levels=[
  ['잘','챙기고 있어요','지금 식단을 유지하면서 등푸른 생선을 주 1~2회 이어가 주세요.'],
@@ -283,7 +284,7 @@ const result=()=>{
  <div class="score"><b>${n}</b><span>/ ${all.length}개 해당</span></div>
  <div class="verdict lvl${lv}"><h3><em>${levels[lv][0]}</em> <span class="hl">${levels[lv][1]}</span></h3></div>
  <div class="bars" aria-label="단계별 해당 개수">${groups.map((g,k)=>{const c=g.items.filter(i=>st.on[i[0]]).length;return `<div class="b"><span>${short[k]}</span><span class="t"><i style="width:${c/g.items.length*100}%"></i></span><span class="v">${c} / ${g.items.length}</span></div>`}).join('')}</div>
- <div class="intake"><small>${a[1]} 아이 · DHA 하루 섭취 기준</small><b class="${/mg/.test(a[3])?'':'na'}">${a[3].replace('DHA 하루 ','')}</b></div>
+ <div class="intake"><small>${a[1]} 아이 · ${a[3].split(' 하루 ')[0]} 하루 섭취 기준</small><b>${a[3].split(' 하루 ')[1]}</b></div>
 
 
  <div class="sec why">

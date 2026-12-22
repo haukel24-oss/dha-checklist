@@ -234,7 +234,7 @@ const start=()=>`<div class="drops" aria-hidden="true"><i style="--x:10%;--y:16%
 
 const ageView=()=>`<div class="step">
  ${head('STEP','01','먼저','아이 나이를 골라 주세요','나이에 맞는 1일 충분섭취량을 함께 알려 드려요')}
- <div class="ages" role="group" aria-label="아이 나이">${ages.map(a=>`<button type="button" class="chip" data-a="${a[0]}" aria-pressed="${st.age===a[0]}">${a[1]}<small>${a[2]}</small></button>`).join('')}</div>
+ <div class="ages" role="group" aria-label="아이 나이">${ages.map(a=>`<button type="button" class="chip" data-a="${a[0]}" aria-pressed="${st.age===a[0]}">${a[1]}</button>`).join('')}</div>
 </div>`;
 
 const stepView=i=>{const g=groups[i];return `<div class="step">

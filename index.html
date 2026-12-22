@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 아이 DHA 체크리스트</title>
+<meta name="claude:search" content="아이 나이를 고른 뒤 식단, 수유와 시기, 생활 습관을 한 단계씩 체크하고 마지막에 DHA 부족 신호 결과를 보는 모바일 체크리스트입니다. 연두색 첫 화면에 흰 제목과 오메가3 드롭 병을 안은 3D 아기 그림이 있고, 이후 화면은 연한 바탕에 흰 카드와 라임그린 버튼으로 꾸며져 있습니다. 오른쪽 위 글꼴 버튼으로 본문·제목·DHA 글꼴을 바로 바꿔 볼 수 있고, 결과 화면에서는 오메가3 물방울이 체크 수만큼 줄어듭니다. 아기용 식물성 오메가3 드롭 소개와 DHA 음식표를 담은 자가진단 테스트입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE everyday, tender: a parent's one-minute check, in the product detail page's friendly voice
+   IDEA the brand's mobile detail page: centred light/bold headlines, POINT pills, pale lime tiles, yellow marker
+   PICTURE start: a 3D baby hugging the Biomela omega-3 drop bottle, floating on the lime ground; result: a yellow-to-lime omega-3 droplet that drains
+   COLOUR lime start screen with white type, pale grey-green ground with white cards, lime #74bf2f leads, pale lime and mint tiles, cream panels, yellow marker, red for the alert line
+   TYPE Pretendard 300 for the soft first line, 800 for the bold line, 400-600 text
+   LAYOUT one 480px column on a pale lime-grey ground; slim progress bar, centred step heading, white shadowed cards, tiles, fixed pill button at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f1,#121810);--card:light-dark(#ffffff,#1c2617);--sh:0 6px 22px light-dark(rgba(70,100,40,.09),rgba(0,0,0,.35));--ink:light-dark(#222622,#eef3ea);--soft:light-dark(#7a807a,#a7b0a2);--lime:light-dark(#74bf2f,#8fd14f);--deep:light-dark(#4b9a1a,#a8e06c);--tile:light-dark(#f2f7e6,#243020);--tile2:light-dark(#eef8e2,#28381e);--mint:light-dark(#ecf6f0,#17241d);--cream:light-dark(#fff8e1,#262314);--mark:light-dark(#ffe55c,#6b5d10);--red:light-dark(#e9443b,#ff7a6e);--amber:light-dark(#e08f00,#f3be4a);--line:light-dark(#e7ece2,#2a3624);--out:light-dark(#e9eee5,#0b0f09);--start:light-dark(#74bf2f,#4f8f1c);--kr:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--dha:Outfit,"Pretendard Variable",sans-serif;--dhaw:600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--out);color:var(--ink);font:16px/1.6 var(--kr);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--hd,var(--kr));margin:0;line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+a{color:var(--deep)}
+button{font:inherit}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 2px}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.back svg{width:24px;height:24px}
+.back[hidden]{display:grid;visibility:hidden}
+.prog{flex:1}
+.prog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.prog .lbl b{color:var(--deep)}
+.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .35s ease}
+.body{position:relative;z-index:1;flex:1;padding:18px 20px 120px}
+.step{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{text-align:center;margin:8px 0 22px}
+.tag{display:block;font-size:13px;font-weight:700;color:var(--lime);letter-spacing:.08em}
+.pill{display:inline-block;margin-top:6px;padding:2px 14px;border-radius:999px;background:var(--lime);color:#fff;font-weight:800;font-size:15px;line-height:1.5}
+.head h2{margin-top:10px}
+.head h2 .l{display:block;font-weight:300;font-size:21px;color:var(--ink)}
+.head h2 .b{display:block;font-weight:800;font-size:clamp(28px,8vw,32px);margin-top:2px}
+.head p{color:var(--soft);font-size:14.5px;margin-top:10px}
+.ages{display:grid;gap:10px}
+.chip{min-height:64px;padding:0 22px;border-radius:22px;border:2px solid transparent;background:var(--card);box-shadow:var(--sh);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;text-align:left}
+.chip small{font-size:14px;font-weight:500;color:var(--soft)}
+.chip[aria-pressed=true]{border-color:var(--lime);background:var(--tile2)}
+.chip[aria-pressed=true] small{color:var(--deep)}
+.row{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px;border:2px solid transparent;border-radius:22px;margin-bottom:12px;cursor:pointer;background:var(--card);box-shadow:var(--sh);transition:background .15s,border-color .15s}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--soft) 50%,transparent);background:var(--card);display:grid;place-items:center}
+.box svg{width:16px;height:16px;opacity:0}
+.row.on{background:var(--tile2);border-color:var(--lime)}
+.row.on .box{background:var(--lime);border-color:var(--lime)}
+.row.on .box svg{opacity:1}
+.q{font-weight:600;font-size:16.5px;line-height:1.45}
+.hint{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.none{font-size:13.5px;color:var(--soft);text-align:center;margin-top:8px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none}
+.foot>div{max-width:480px;margin:0 auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;gap:8px;pointer-events:auto}
+.btn{flex:1;min-height:56px;border-radius:999px;border:2px solid var(--lime);background:var(--lime);color:#fff;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px}
+.btn.ghost{background:var(--bg);color:var(--deep)}
+.btn.sm{min-height:48px;font-size:15px;font-weight:700}
+.btn:focus-visible,.chip:focus-visible,.back:focus-visible,.row input:focus-visible+.box{outline:3px solid var(--amber);outline-offset:2px}
+.cov{padding:clamp(20px,calc(24svh - 100px),130px) 4px 0;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.cov h1{color:#fff}
+.cov h1 .l{display:block;font-weight:300;font-size:min(7.9vw,38px)}
+.cov h1 .d{display:block;font-family:var(--dha);font-weight:var(--dhaw);font-size:min(22.5vw,108px);line-height:1;letter-spacing:-.01em;margin:4px 0 2px}
+.cov h1 .b{display:block;font-weight:800;font-size:min(10.4vw,50px);margin-top:6px}
+body.cv .bar{display:none}
+body.cv .app{background:var(--start)}
+body.cv .logo{filter:brightness(0) invert(1)}
+.logo{position:relative;z-index:2;display:block;width:120px;height:auto;margin:calc(10px + env(safe-area-inset-top,0px)) auto 0}
+
+body.cv @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.kid{position:absolute;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.kid img{position:relative;height:clamp(120px,calc(100svh - 540px),320px);width:auto;max-width:92%;object-fit:contain;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(40,80,10,.18))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+body.cv .foot>div{background:transparent}
+body.cv .foot .btn{background:#fff;border-color:#fff;color:#3f8a12;box-shadow:0 8px 24px rgba(160,110,0,.18)}
+.res .head{margin-bottom:6px}
+.drop{width:170px;height:207px;display:block;margin:4px auto 0}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+.score{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:6px}
+.score b{font-size:54px;font-weight:800;line-height:1;color:var(--deep);letter-spacing:-.03em}
+.score span{color:var(--soft);white-space:nowrap}
+.verdict{text-align:center}
+.verdict h3{margin-top:14px;font-size:26px;font-weight:800}
+.verdict p{margin-top:8px;color:var(--ink)}
+.lvl0 h3 em{color:var(--deep)}.lvl1 h3 em{color:var(--amber)}.lvl2 h3 em{color:var(--red)}
+.verdict h3 em{font-style:normal}
+.bars{margin-top:22px;display:grid;gap:10px;padding:18px;border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+.bars .b{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bars .b>span:first-child{font-weight:600}
+.bars .t{height:10px;background:var(--tile);border-radius:99px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.bars .v{text-align:right;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sec{margin-top:44px}
+.sec .head{margin-bottom:16px}
+.prod{padding:22px 18px 20px;border-radius:24px;background:var(--card);box-shadow:var(--sh);text-align:center}
+.prod .pic{display:block;width:min(100%,260px);height:auto;margin:4px auto 6px}
+.prod .nm2 small{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.prod .nm2 .l{display:block;font-weight:300;font-size:19px}
+.prod .nm2 .b{display:block;font-weight:800;font-size:25px;margin-top:2px}
+.badge{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;background:var(--lime);color:#fff;font-weight:700;font-size:14px}
+.cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.cp div{background:var(--tile);border-radius:18px;padding:14px 10px;font-size:13.5px;color:var(--soft);line-height:1.4}
+.cp b{display:block;color:var(--deep);font-size:17px;font-weight:800;margin-top:3px}
+.links{display:flex;gap:8px;margin-top:16px}
+.chain{display:grid;gap:6px}
+.node{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:10px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--sh);font-size:14.5px}
+.node b{font-size:17px;color:var(--deep)}
+.node.dha{background:var(--lime);color:#fff}
+.node.dha b{color:#fff}
+.arrow{font-size:13px;color:var(--soft);text-align:center}
+.arrow.weak{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.nm{white-space:nowrap;font-weight:600}
+.dots{white-space:nowrap;color:var(--lime);letter-spacing:1px}
+.note2{font-size:13.5px;color:var(--soft);margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--cream)}
+.legal{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.legal p+p{margin-top:6px}
+.fx{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(10px,calc(50% - 230px));z-index:9;height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fp{position:fixed;left:0;right:0;bottom:0;z-index:10;pointer-events:none;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.fp>div{pointer-events:auto;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.16);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;font-size:13px}
+.fp[hidden]{display:none}
+.fp header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.fp .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fp label{display:grid;gap:2px;font-weight:600;color:var(--soft)}
+.fp label.w{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.fp select{font:inherit;font-size:16px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;width:100%}
+.fp input[type=range]{accent-color:var(--lime);height:44px}
+.fp output{font-variant-numeric:tabular-nums;color:var(--soft);min-width:2.5em;text-align:right}
+.fp .r{display:flex;gap:8px}
+.fp .r button,.fp header button{height:44px;border-radius:999px;border:1.5px solid var(--lime);background:var(--card);color:var(--deep);font:inherit;font-weight:700;padding:0 16px;cursor:pointer;flex:1}
+.fp header button{flex:none;width:40px;height:40px;padding:0;border-color:var(--line);color:var(--ink);font-size:20px}
+.fp .r button.on{background:var(--lime);color:#fff}
+.fp small{color:var(--soft)}
+.fx:focus-visible,.fp select:focus-visible,.fp button:focus-visible,.fp input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(min-width:520px){.app{margin-block:24px;min-height:calc(100% - 48px);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.07);overflow:clip}.bar{border-radius:28px 28px 0 0}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}.track i,.row{transition:none}.kid,.kid img,.bob{animation:none!important}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <button class="back" id="back" type="button" aria-label="이전 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="prog"><div class="lbl"><span id="plbl"></span><b id="pnum"></b></div><div class="track"><i id="pbar"></i></div></div>
+  </div>
+  <main class="body" id="view" aria-live="polite"><h1>우리 아이 DHA 체크리스트</h1></main>
+</div>
+<div class="foot"><div id="foot"></div></div>
+
+<script>
+{
+const DROP='M100 8C100 8 32 96 32 148a68 68 0 0 0 136 0C168 96 100 8 100 8Z';
+const dropSvg=fill=>{
+ const ly=Math.round(8+208*(1-fill));
+ const hw=ly>=148?Math.sqrt(Math.max(0,68*68-(ly-148)**2)):68*Math.pow(Math.max(0,(ly-8)/140),.75);
+ const ry=Math.max(3,hw*.2);
+ return `<svg class="drop" viewBox="0 0 200 244" aria-hidden="true"><defs>
+ <clipPath id="cpd"><path d="${DROP}"/></clipPath>
+ <radialGradient id="gsh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5a7a2a" stop-opacity=".22"/><stop offset="1" stop-color="#5a7a2a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ggl" cx="38%" cy="42%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".7" stop-color="#eef6e2" stop-opacity=".9"/><stop offset="1" stop-color="#c9dcae" stop-opacity=".95"/></radialGradient>
+ <linearGradient id="gliq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe866"/><stop offset=".55" stop-color="#b9dc3c"/><stop offset="1" stop-color="#5fae22"/></linearGradient>
+ <radialGradient id="gvol" gradientUnits="userSpaceOnUse" cx="78" cy="120" r="118"><stop offset="0" stop-color="#fffbe0" stop-opacity=".55"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#2f6a0c" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="gsur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f59a"/><stop offset=".45" stop-color="#fffbd2"/><stop offset="1" stop-color="#d6ec6e"/></linearGradient>
+ </defs>
+ <ellipse cx="100" cy="230" rx="60" ry="9" fill="url(#gsh)"/>
+ <path d="${DROP}" fill="url(#ggl)"/>
+ <g clip-path="url(#cpd)">
+  <g id="lvdrop" style="transform:translateY(${232-ly}px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)" data-y="0">
+   <rect x="0" y="${ly}" width="200" height="${240-ly}" fill="url(#gliq)"/>
+   <rect x="0" y="${ly}" width="200" height="${240-ly}" fill="url(#gvol)"/>
+   ${ly>14?`<g class="bob"><ellipse cx="100" cy="${ly}" rx="${(hw+2).toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#gsur)"/><ellipse cx="${(100-hw*.25).toFixed(1)}" cy="${(ly-ry*.2).toFixed(1)}" rx="${(hw*.38).toFixed(1)}" ry="${(ry*.35).toFixed(1)}" fill="#fff" opacity=".6"/></g>`:''}
+  </g>
+ </g>
+ <path d="M58 142C56 112 70 84 92 56" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+ <ellipse cx="62" cy="164" rx="5" ry="7" fill="#fff" opacity=".7"/>
+ <path d="M150 178C142 196 126 206 108 208" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+ </svg>`;
+};
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const groups=[
+ {t:'식단 체크',d:'요즘 아이가 먹는 것을 떠올려 보세요',items:[
+  ['fish','생선을 일주일에 한 번도 먹지 않아요','이유식과 반찬 모두 포함해서요'],
+  ['oily','연어·고등어·꽁치 같은 등푸른 생선은 아직 안 먹여 봤어요','DHA가 가장 많은 식품이에요'],
+  ['picky','비린내 때문에 생선 반찬을 뱉거나 거부해요',''],
+  ['egg','달걀노른자를 잘 먹지 않아요','노른자에도 DHA가 조금 들어 있어요'],
+  ['snack','과자·가공식품 간식을 하루 두 번 이상 먹어요','오메가6 비중이 커지기 쉬워요']]},
+ {t:'수유와 시기 체크',d:'아이가 DHA를 받아 온 길을 확인해요',items:[
+  ['mom','수유 중인 엄마가 생선이나 오메가3를 거의 먹지 않아요','모유 속 DHA는 엄마 식단을 따라가요'],
+  ['milk','돌 이후 분유를 끊었고 DHA가 든 식품도 따로 없어요',''],
+  ['wean','이유식이 고기·곡류·채소 위주예요',''],
+  ['pre','37주 전에 태어난 이른둥이예요','DHA는 임신 후기에 가장 많이 쌓여요']]},
+ {t:'생활 체크',d:'집에서 먹는 방식도 영향을 줘요',items:[
+  ['veg','가족 식단이 채식 위주예요','식물 속 ALA는 DHA로 거의 바뀌지 않아요'],
+  ['oil','요리에 콩기름·옥수수기름을 주로 써요','오메가6가 많은 기름이에요']]}
+];
+const short=['식단','수유와 시기','생활'];
+const foods=[
+ ['연어',3,'익혀서 살만 잘게 으깨 이유식에'],
+ ['고등어·꽁치',3,'가시 바르고 구이·조림으로'],
+ ['멸치',2,'잔멸치를 볶거나 육수로'],
+ ['흰살생선',1,'초기 이유식 첫 생선으로'],
+ ['달걀노른자',1,'완숙으로 익혀서'],
+ ['들기름·호두',0,'ALA만 있고 DHA는 거의 없어요'],
+ ['소·돼지고기',0,'철분은 좋지만 DHA는 거의 없어요']
+];
+const ages=[
+ ['a0','0~5개월','모유·분유 시기','DHA 하루 200mg','모유와 DHA가 든 분유가 주된 공급원이에요. 보충제는 소아과와 상의한 뒤에 시작하세요.'],
+ ['a1','6~11개월','이유식 시기','DHA 하루 300mg','익힌 연어 약 30g에 든 양이에요. 이유식에 등푸른 생선을 조금씩 넣어 주세요.'],
+ ['a2','1~5세','유아식 시기','따로 정한 기준 없음','식약처 기준은 6세 미만 유아의 EPA+DHA 충분섭취량을 정하지 않았어요. 등푸른 생선을 주 2회 정도 꾸준히 먹이는 걸 목표로 해 보세요.']
+];
+const levels=[
+ ['잘','챙기고 있어요','지금 식단을 유지하면서 등푸른 생선을 주 1~2회 이어가 주세요.'],
+ ['조금','부족할 수 있어요','생선 반찬을 주 2회로 늘려 보세요. 생선을 잘 안 먹는다면 아이용 오메가3로 채우는 방법도 있어요.'],
+ ['보충을','고려해 보세요','식단만으로 채우기 어려운 신호가 많아요. 소아과에서 상담한 뒤, 연령에 맞는 오메가3 제품을 알아보세요.']
+];
+const all=groups.flatMap(g=>g.items);
+const LAST=groups.length+2;
+const KEY='dha-check-v4';
+let st={on:{},age:'',step:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')st=Object.assign(st,s)}catch(e){}
+if(!(st.step>=0&&st.step<=LAST))st.step=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const row=(id,q,h,on,pfx)=>`<label class="row${on?' on':''}" for="${pfx}${id}"><input type="checkbox" id="${pfx}${id}" data-id="${id}"${on?' checked':''}><span class="box">${tick}</span><span><span class="q">${q}</span>${h?`<span class="hint">${h}</span>`:''}</span></label>`;
+const count=()=>all.filter(i=>st.on[i[0]]).length;
+const level=n=>n<=2?0:n<=5?1:2;
+const ageOf=()=>ages.find(a=>a[0]===st.age)||ages[1];
+const head=(tag,num,l,b,p)=>`<div class="head">${tag?`<div class="tag">${tag}</div>`:''}${num?`<div class="pill">${num}</div>`:''}<h2><span class="l">${l}</span><span class="b">${b}</span></h2>${p?`<p>${p}</p>`:''}</div>`;
+
+const start=()=>`<img class="logo" src="logo.png" width="356" height="73" alt="Biomela"><div class="step cov"><h1><span class="l">우리아이</span><span class="d">DHA</span><span class="b">체크리스트</span></h1></div><div class="kid"><img src="baby.webp" width="628" height="1100" alt="바이오메라 식물성 오메가3 드롭 병을 안고 웃는 아기"></div>`;
+
+const ageView=()=>`<div class="step">
+ ${head('STEP','01','먼저','아이 나이를 골라 주세요','나이에 맞는 1일 충분섭취량을 함께 알려 드려요')}
+ <div class="ages" role="group" aria-label="아이 나이">${ages.map(a=>`<button type="button" class="chip" data-a="${a[0]}" aria-pressed="${st.age===a[0]}">${a[1]}<small>${a[2]}</small></button>`).join('')}</div>
+</div>`;
+
+const stepView=i=>{const g=groups[i];return `<div class="step">
+ ${head('STEP','0'+(i+2),g.d,g.t,'')}
+ <div>${g.items.map(it=>row(it[0],it[1],it[2],st.on[it[0]],'c-')).join('')}</div>
+ <p class="none">해당되는 게 없으면 그냥 다음으로 넘어가세요</p>
+</div>`};
+
+const result=()=>{
+ const n=count(),lv=level(n),a=ageOf();
+ const fill=Math.max(.1,1-n/all.length);
+ return `<div class="step res">
+ ${head('','','우리 아이','DHA 체크 결과','')}
+ ${dropSvg(fill)}
+ <div class="score"><b>${n}</b><span>/ ${all.length}개 해당</span></div>
+ <div class="verdict lvl${lv}"><h3><em>${levels[lv][0]}</em> <span class="hl">${levels[lv][1]}</span></h3><p>${levels[lv][2]}</p></div>
+ <div class="bars" aria-label="단계별 해당 개수">${groups.map((g,k)=>{const c=g.items.filter(i=>st.on[i[0]]).length;return `<div class="b"><span>${short[k]}</span><span class="t"><i style="width:${c/g.items.length*100}%"></i></span><span class="v">${c} / ${g.items.length}</span></div>`}).join('')}</div>
+
+
+ <div class="sec">
+  ${head('POINT','01','식단만으로 부족하다면','오메가3 드롭으로 채워요','')}
+  <div class="prod">
+   <img class="pic" src="product.webp" width="681" height="900" alt="바이오메라 우리아이 처음먹는 식물성 오메가3 상자와 스포이드 병">
+   <div class="nm2"><small>바이오메라</small><span class="l">우리아이 처음먹는</span><span class="b">식물성 오메가3</span></div>
+   <div class="badge">베베 &amp; 키즈 드롭</div>
+   <div class="cp">
+    <div>두뇌 구성 성분<b>DHA 200mg</b></div>
+    <div>중금속 걱정 없는<b>100% 식물성</b></div>
+    <div>체내 흡수율 UP<b>rTG형 순도 90%</b></div>
+    <div>이유식·분유에 톡톡<b>하루 스포이드 1회</b></div>
+   </div>
+   <div class="links"><a class="btn sm" href="https://m.petitelinstore.com/views/shop/shopview?iniCategory=1257&amp;thisCategory=1465&amp;pack_content_id=22078" target="_blank" rel="noopener">제품 보러 가기</a><a class="btn sm ghost" href="https://brand.naver.com/biomela/products/12088575725" target="_blank" rel="noopener">네이버 스토어</a></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  ${head('POINT','02','DHA는','오메가3의 한 종류예요','오메가3에는 ALA, EPA, DHA가 있어요. DHA는 뇌와 눈 망막을 이루는 주요 지방이라 뇌가 빠르게 자라는 영유아 시기에 특히 중요해요.')}
+  <div class="chain"><div class="node"><b>미세조류</b><span>바다의 작은 식물. DHA를 처음 만들어요. 식물성 오메가3의 원료예요.</span></div><div class="arrow">↓ 먹이사슬로 쌓여요</div><div class="node"><b>생선</b><span>연어·고등어·꽁치 같은 등푸른 생선에 많아요.</span></div><div class="arrow">↓ 엄마가 먹으면 모유로</div><div class="node dha"><b>우리 아이</b><span>모유·분유, 이유식 생선, 오메가3 제품으로 받아요.</span></div><div class="arrow weak">들기름·호두의 ALA → DHA 전환은 아주 적어요</div></div>
+ </div>
+
+ <div class="sec">
+  ${head('POINT','03','이런 음식에','DHA가 있어요','')}
+  <table><thead><tr><th>식품</th><th>DHA</th><th>이렇게 먹여요</th></tr></thead><tbody>${foods.map(f=>`<tr><td class="nm">${f[0]}</td><td class="dots" aria-label="${['거의 없음','조금','보통','많음'][f[1]]}">${f[1]?'●'.repeat(f[1])+'○'.repeat(3-f[1]):'없음'}</td><td>${f[2]}</td></tr>`).join('')}</tbody></table>
+  <p class="note2">상어·황새치·참치(다랑어)류는 수은이 많을 수 있어 아이에게는 피하거나 아주 적게 주세요. 처음 먹이는 생선은 소량으로 알레르기 반응을 먼저 살펴보세요.</p>
+ </div>
+
+ <div class="legal"><p>이 체크리스트는 생활 습관을 돌아보는 참고용이며 진단이 아니에요. 보충제를 시작하기 전, 특히 돌 전 아기, 이른둥이, 약을 먹고 있거나 생선·해산물 알레르기가 있는 아이는 소아청소년과 의사와 먼저 상담하세요.</p><p>하루 충분섭취량은 보건복지부·한국영양학회 「2020 한국인 영양소 섭취기준」(식약처 안내)의 DHA 기준(0~5개월 200mg, 6~11개월 300mg)을 따랐어요. 1~5세는 기준이 따로 정해져 있지 않아요. 식품 속 함량은 대략적인 수치예요. 제품 정보는 제품 표시사항과 상세페이지 기준이에요.</p></div>
+</div>`;
+};
+
+const render=()=>{
+ const s=st.step;
+ document.body.classList.toggle('cv',s===0);
+ $('#view').innerHTML=s===0?start():s===1?ageView():s===LAST?result():stepView(s-2);
+ $('#back').hidden=s===0;
+ $('#plbl').textContent=s===1?'나이 선택':s===LAST?'결과':s>1?short[s-2]:'';
+ $('#pnum').textContent=s>0&&s<LAST?`${s} / ${LAST-1}`:'';
+ $('#pbar').style.width=(s/LAST*100)+'%';
+ const f=$('#foot');
+ if(s===0)f.innerHTML=`<button class="btn" id="next" type="button">시작하기</button>`;
+ else if(s===1)f.innerHTML=`<button class="btn" id="next" type="button"${st.age?'':' disabled style="opacity:.45"'}>다음</button>`;
+ else if(s===LAST)f.innerHTML=`<button class="btn ghost" id="reset" type="button">다시 하기</button><button class="btn" id="copy" type="button">결과 복사</button>`;
+ else f.innerHTML=`<button class="btn" id="next" type="button">${s===LAST-1?'결과 보기':'다음'}</button>`;
+ window.scrollTo(0,0);
+ if(s===0)requestAnimationFrame(fitKid);
+ const lv=document.getElementById('lvdrop');
+ if(lv)requestAnimationFrame(()=>requestAnimationFrame(()=>{lv.style.transform=`translateY(${lv.dataset.y}px)`}));
+};
+const fitKid=()=>{
+ const k=document.querySelector('.kid img');if(!k)return;
+ const h1=document.querySelector('.cov h1'),btn=document.querySelector('#foot .btn'),app=document.querySelector('.app');
+ const top=h1.getBoundingClientRect().bottom+28,bot=(btn?btn.getBoundingClientRect().top:innerHeight-80)-8;
+ const want=Math.min(320,app.getBoundingClientRect().width*.72);
+ k.style.height=Math.round(Math.max(110,Math.min(want,bot-top)))+'px';
+};
+addEventListener('resize',fitKid);
+if(document.fonts)document.fonts.ready.then(fitKid);
+const go=s=>{st.step=Math.max(0,Math.min(LAST,s));save();render()};
+
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t.matches('input[type=checkbox]'))return;
+ st.on[t.dataset.id]=t.checked;
+ t.closest('.row').classList.toggle('on',t.checked);
+ save();
+});
+document.addEventListener('click',async e=>{
+ const c=e.target.closest('.chip');
+ if(c){st.age=c.dataset.a;save();render();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='next'&&!b.disabled)go(st.step+1);
+ else if(b.id==='back')go(st.step-1);
+ else if(b.id==='reset'){st.on={};st.age='';go(0)}
+ else if(b.id==='copy'){
+  const n=count(),a=ageOf(),L=levels[level(n)];
+  const txt=`우리 아이 DHA 체크리스트 (${a[1]})\n${all.length}개 중 ${n}개 해당: ${L[0]} ${L[1]}\n1일 충분섭취량: ${a[3]}`;
+  try{await navigator.clipboard.writeText(txt)}catch(err){}
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,button,select'))return;
+ if(e.key==='ArrowRight'&&st.step<LAST&&(st.step!==1||st.age))go(st.step+1);
+ if(e.key==='ArrowLeft'&&st.step>0)go(st.step-1);
+});
+render();
+}
+</script>
+<button class="fx" id="fx" type="button" aria-expanded="false" aria-controls="fp">Aa 글꼴</button>
+<div class="fp" id="fp" hidden><div role="dialog" aria-label="글꼴 편집">
+ <header>글꼴 편집 <button type="button" id="fclose" aria-label="닫기">×</button></header>
+ <div class="g"><label>본문<select id="f-kr"></select></label>
+ <label>제목<select id="f-hd"></select></label>
+ <label>DHA<select id="f-dha"></select></label></div>
+ <label class="w">DHA 굵기<input type="range" id="f-dhaw" min="100" max="900" step="100"><output id="f-dhaw-o"></output></label>
+ <div class="r"><button type="button" id="freset">처음 글꼴로</button><button type="button" id="fcopy">설정 복사</button></div>
+ <small>이 브라우저에만 저장돼요. 마음에 들면 설정 복사 후 채팅에 붙여 주세요.</small>
+</div></div>
+
+<script>
+{
+const KR=[['Pretendard','pre'],['Noto Sans KR','100..900'],['IBM Plex Sans KR','100;200;300;400;500;600;700'],['Gothic A1','100;200;300;400;500;600;700;800;900'],['Nanum Gothic','400;700;800'],['Sunflower','300;500;700'],['Gowun Dodum','400'],['Do Hyeon','400'],['Jua','400'],['Black Han Sans','400'],['Dongle','300;400;700'],['Gaegu','300;400;700'],['Orbit','400'],['Nanum Myeongjo','400;700;800'],['Noto Serif KR','200..900'],['Hahmlet','100..900'],['Gowun Batang','400;700']];
+const LAT=[['Outfit','100..900'],['Poppins','100;200;300;400;500;600;700;800;900'],['Montserrat','100..900'],['Lexend','100..900'],['Sora','100..800'],['Manrope','200..800'],['Plus Jakarta Sans','200..800'],['DM Sans','100..1000'],['Rubik','300..900'],['Nunito','200..1000'],['Quicksand','300..700'],['Fredoka','300..700'],['Baloo 2','400..800'],['Lilita One','400'],['Paytone One','400'],['Archivo Black','400'],['Pretendard','pre']];
+const KEY='dha-font-v1',DEF={kr:'Pretendard',hd:'',dha:'Outfit',dhaw:600};
+let f={...DEF};try{Object.assign(f,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const $=i=>document.getElementById(i),root=document.documentElement,got=new Set(['Pretendard','Outfit']);
+const all=Object.fromEntries([...KR,...LAT]);
+const load=n=>{if(!n||got.has(n)||!all[n]||all[n]==='pre')return;got.add(n);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(n).replace(/%20/g,'+')+':wght@'+all[n]+'&display=swap';document.head.appendChild(l)};
+const fam=n=>n==='Pretendard'?'"Pretendard Variable",Pretendard,sans-serif':`"${n}","Pretendard Variable",sans-serif`;
+const opt=(list,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(([n])=>`<option value="${n}"${n===sel?' selected':''}>${n}</option>`).join('');
+const apply=()=>{
+ [f.kr,f.hd,f.dha].forEach(load);
+ root.style.setProperty('--kr',fam(f.kr));
+ f.hd?root.style.setProperty('--hd',fam(f.hd)):root.style.removeProperty('--hd');
+ root.style.setProperty('--dha',fam(f.dha));
+ root.style.setProperty('--dhaw',f.dhaw);
+ $('f-dhaw-o').textContent=f.dhaw;
+ try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+};
+const fill=()=>{$('f-kr').innerHTML=opt(KR,f.kr);$('f-hd').innerHTML=opt(KR,f.hd,'본문과 같게');$('f-dha').innerHTML=opt(LAT,f.dha);$('f-dhaw').value=f.dhaw};
+fill();apply();
+const open=v=>{$('fp').hidden=!v;$('fx').setAttribute('aria-expanded',v)};
+$('fx').addEventListener('click',()=>open($('fp').hidden));
+$('fclose').addEventListener('click',()=>open(false));
+for(const [id,k] of [['f-kr','kr'],['f-hd','hd'],['f-dha','dha']])$(id).addEventListener('change',e=>{f[k]=e.target.value;apply()});
+$('f-dhaw').addEventListener('input',e=>{f.dhaw=+e.target.value;apply()});
+$('freset').addEventListener('click',()=>{f={...DEF};fill();apply()});
+$('fcopy').addEventListener('click',async e=>{
+ const t=`본문 글꼴: ${f.kr} / 제목 글꼴: ${f.hd||'본문과 같게'} / DHA 글꼴: ${f.dha} ${f.dhaw}`;
+ const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요';b.classList.add('on')}catch(err){b.textContent='복사 안 됨'}
+ setTimeout(()=>{b.textContent='설정 복사';b.classList.remove('on')},1600);
+});
+if(location.hash==='#fonts')open(true);
+}
+</script>
+</body>
+</html>

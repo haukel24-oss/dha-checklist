@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 아이 DHA 체크리스트</title>
-<meta name="claude:search" content="아이 나이를 고른 뒤 식단, 수유와 시기, 생활 습관을 한 단계씩 체크하고 마지막에 DHA 부족 신호 결과를 보는 모바일 체크리스트입니다. 연두색 첫 화면에 흰 제목과 오메가3 드롭 병을 안은 3D 아기 그림이 있고, 이후 화면은 연한 바탕에 흰 카드와 라임그린 버튼으로 꾸며져 있습니다. 오른쪽 위 글꼴 버튼으로 본문·제목·DHA 글꼴을 바로 바꿔 볼 수 있고, 결과 화면에서는 오메가3 물방울이 체크 수만큼 줄어듭니다. 아기용 식물성 오메가3 드롭 소개와 DHA 음식표를 담은 자가진단 테스트입니다.">
+<meta name="claude:search" content="아이 나이를 고른 뒤 식단, 수유와 시기, 생활 습관을 한 단계씩 체크하고 마지막에 DHA 부족 신호 결과를 보는 모바일 체크리스트입니다. 연두색 첫 화면에 흰 제목과 오메가3 드롭 병을 안은 3D 아기 그림이 있고, 이후 화면은 연한 바탕에 흰 카드와 라임그린 버튼으로 꾸며져 있습니다. 결과 화면에서는 오메가3 물방울이 체크 수만큼 줄어듭니다. 아기용 식물성 오메가3 드롭 소개와 DHA 음식표를 담은 자가진단 테스트입니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -128,23 +128,6 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 .note2{font-size:13.5px;color:var(--soft);margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--cream)}
 .legal{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
 .legal p+p{margin-top:6px}
-.fx{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(10px,calc(50% - 230px));z-index:9;height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.fp{position:fixed;left:0;right:0;bottom:0;z-index:10;pointer-events:none;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.fp>div{pointer-events:auto;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.16);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;font-size:13px}
-.fp[hidden]{display:none}
-.fp header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
-.fp .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fp label{display:grid;gap:2px;font-weight:600;color:var(--soft)}
-.fp label.w{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
-.fp select{font:inherit;font-size:16px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;width:100%}
-.fp input[type=range]{accent-color:var(--lime);height:44px}
-.fp output{font-variant-numeric:tabular-nums;color:var(--soft);min-width:2.5em;text-align:right}
-.fp .r{display:flex;gap:8px}
-.fp .r button,.fp header button{height:44px;border-radius:999px;border:1.5px solid var(--lime);background:var(--card);color:var(--deep);font:inherit;font-weight:700;padding:0 16px;cursor:pointer;flex:1}
-.fp header button{flex:none;width:40px;height:40px;padding:0;border-color:var(--line);color:var(--ink);font-size:20px}
-.fp .r button.on{background:var(--lime);color:#fff}
-.fp small{color:var(--soft)}
-.fx:focus-visible,.fp select:focus-visible,.fp button:focus-visible,.fp input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media(min-width:520px){.app{margin-block:24px;min-height:calc(100% - 48px);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.07);overflow:clip}.bar{border-radius:28px 28px 0 0}}
 @media(prefers-reduced-motion:reduce){.step{animation:none}.track i,.row{transition:none}.kid,.kid img,.bob{animation:none!important}}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-100px)}}
@@ -317,7 +300,7 @@ const fitKid=()=>{
  const k=document.querySelector('.kid img');if(!k)return;
  const h1=document.querySelector('.cov h1'),btn=document.querySelector('#foot .btn'),app=document.querySelector('.app');
  const top=h1.getBoundingClientRect().bottom+28,bot=(btn?btn.getBoundingClientRect().top:innerHeight-80)-8;
- const want=Math.min(320,app.getBoundingClientRect().width*.72);
+ const want=Math.min(320,app.getBoundingClientRect().width*.66);
  k.style.height=Math.round(Math.max(110,Math.min(want,bot-top)))+'px';
 };
 addEventListener('resize',fitKid);
@@ -349,53 +332,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'&&st.step>0)go(st.step-1);
 });
 render();
-}
-</script>
-<button class="fx" id="fx" type="button" hidden aria-expanded="false" aria-controls="fp">Aa 글꼴</button>
-<div class="fp" id="fp" hidden><div role="dialog" aria-label="글꼴 편집">
- <header>글꼴 편집 <button type="button" id="fclose" aria-label="닫기">×</button></header>
- <div class="g"><label>본문<select id="f-kr"></select></label>
- <label>제목<select id="f-hd"></select></label>
- <label>DHA<select id="f-dha"></select></label></div>
- <label class="w">DHA 굵기<input type="range" id="f-dhaw" min="100" max="900" step="100"><output id="f-dhaw-o"></output></label>
- <div class="r"><button type="button" id="freset">처음 글꼴로</button><button type="button" id="fcopy">설정 복사</button></div>
- <small>이 브라우저에만 저장돼요. 마음에 들면 설정 복사 후 채팅에 붙여 주세요.</small>
-</div></div>
-
-<script>
-{
-const KR=[['Pretendard','pre'],['Noto Sans KR','100..900'],['IBM Plex Sans KR','100;200;300;400;500;600;700'],['Gothic A1','100;200;300;400;500;600;700;800;900'],['Nanum Gothic','400;700;800'],['Sunflower','300;500;700'],['Gowun Dodum','400'],['Do Hyeon','400'],['Jua','400'],['Black Han Sans','400'],['Dongle','300;400;700'],['Gaegu','300;400;700'],['Orbit','400'],['Nanum Myeongjo','400;700;800'],['Noto Serif KR','200..900'],['Hahmlet','100..900'],['Gowun Batang','400;700']];
-const LAT=[['Outfit','100..900'],['Poppins','100;200;300;400;500;600;700;800;900'],['Montserrat','100..900'],['Lexend','100..900'],['Sora','100..800'],['Manrope','200..800'],['Plus Jakarta Sans','200..800'],['DM Sans','100..1000'],['Rubik','300..900'],['Nunito','200..1000'],['Quicksand','300..700'],['Fredoka','300..700'],['Baloo 2','400..800'],['Lilita One','400'],['Paytone One','400'],['Archivo Black','400'],['Pretendard','pre']];
-const KEY='dha-font-v1',DEF={kr:'Pretendard',hd:'',dha:'Outfit',dhaw:600};
-let f={...DEF};try{Object.assign(f,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const $=i=>document.getElementById(i),root=document.documentElement,got=new Set(['Pretendard','Outfit']);
-const all=Object.fromEntries([...KR,...LAT]);
-const load=n=>{if(!n||got.has(n)||!all[n]||all[n]==='pre')return;got.add(n);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(n).replace(/%20/g,'+')+':wght@'+all[n]+'&display=swap';document.head.appendChild(l)};
-const fam=n=>n==='Pretendard'?'"Pretendard Variable",Pretendard,sans-serif':`"${n}","Pretendard Variable",sans-serif`;
-const opt=(list,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(([n])=>`<option value="${n}"${n===sel?' selected':''}>${n}</option>`).join('');
-const apply=()=>{
- [f.kr,f.hd,f.dha].forEach(load);
- root.style.setProperty('--kr',fam(f.kr));
- f.hd?root.style.setProperty('--hd',fam(f.hd)):root.style.removeProperty('--hd');
- root.style.setProperty('--dha',fam(f.dha));
- root.style.setProperty('--dhaw',f.dhaw);
- $('f-dhaw-o').textContent=f.dhaw;
- try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
-};
-const fill=()=>{$('f-kr').innerHTML=opt(KR,f.kr);$('f-hd').innerHTML=opt(KR,f.hd,'본문과 같게');$('f-dha').innerHTML=opt(LAT,f.dha);$('f-dhaw').value=f.dhaw};
-fill();apply();
-const open=v=>{$('fp').hidden=!v;$('fx').setAttribute('aria-expanded',v)};
-$('fx').addEventListener('click',()=>open($('fp').hidden));
-$('fclose').addEventListener('click',()=>open(false));
-for(const [id,k] of [['f-kr','kr'],['f-hd','hd'],['f-dha','dha']])$(id).addEventListener('change',e=>{f[k]=e.target.value;apply()});
-$('f-dhaw').addEventListener('input',e=>{f.dhaw=+e.target.value;apply()});
-$('freset').addEventListener('click',()=>{f={...DEF};fill();apply()});
-$('fcopy').addEventListener('click',async e=>{
- const t=`본문 글꼴: ${f.kr} / 제목 글꼴: ${f.hd||'본문과 같게'} / DHA 글꼴: ${f.dha} ${f.dhaw}`;
- const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요';b.classList.add('on')}catch(err){b.textContent='복사 안 됨'}
- setTimeout(()=>{b.textContent='설정 복사';b.classList.remove('on')},1600);
-});
-const fxShow=()=>{if(location.hash==="#fonts"){$("fx").hidden=false;open(true)}};fxShow();addEventListener("hashchange",fxShow);
 }
 </script>
 </body>

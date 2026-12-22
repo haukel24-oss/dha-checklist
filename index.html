@@ -113,8 +113,8 @@ body.cv .foot .btn{background:#fff;border-color:#fff;color:#3f8a12;box-shadow:0 
 .prod{padding:22px 18px 20px;border-radius:24px;background:var(--card);box-shadow:var(--sh);text-align:center}
 .prod .pic{display:block;width:min(100%,260px);height:auto;margin:4px auto 6px}
 .prod .nm2 small{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:4px}
-.prod .nm2 .l{display:block;font-weight:300;font-size:19px}
-.prod .nm2 .b{display:block;font-weight:800;font-size:25px;margin-top:2px}
+.prod .nm2 .l{display:block;font-weight:300;font-size:19px;line-height:1.15}
+.prod .nm2 .b{display:block;font-weight:800;font-size:25px;line-height:1.15;margin-top:0}
 .badge{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;background:var(--lime);color:#fff;font-weight:700;font-size:14px}
 .cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .cp div{background:var(--tile);border-radius:18px;padding:14px 10px;font-size:13.5px;color:var(--soft);line-height:1.4}
@@ -144,7 +144,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 <div class="app">
   <div class="bar">
     <button class="back" id="back" type="button" aria-label="이전 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="prog"><div class="lbl"><span id="plbl"></span><b id="pnum"></b></div><div class="track"><i id="pbar"></i></div></div>
+    <div class="prog"><div class="track"><i id="pbar"></i></div></div>
   </div>
   <main class="body" id="view" aria-live="polite"><h1>우리 아이 DHA 체크리스트</h1></main>
 </div>
@@ -290,13 +290,11 @@ const render=()=>{
  document.body.classList.toggle('cv',s===0);
  $('#view').innerHTML=s===0?start():s===1?ageView():s===LAST?result():stepView(s-2);
  $('#back').hidden=s===0;
- $('#plbl').textContent=s===1?'나이 선택':s===LAST?'결과':s>1?short[s-2]:'';
- $('#pnum').textContent=s>0&&s<LAST?`${s} / ${LAST-1}`:'';
- $('#pbar').style.width=(s/LAST*100)+'%';
+   $('#pbar').style.width=(s/LAST*100)+'%';
  const f=$('#foot');
  if(s===0)f.innerHTML=`<button class="btn" id="next" type="button">시작하기</button>`;
  else if(s===1)f.innerHTML=`<button class="btn" id="next" type="button"${st.age?'':' disabled style="opacity:.45"'}>다음</button>`;
- else if(s===LAST)f.innerHTML=`<button class="btn ghost" id="reset" type="button">다시 하기</button><button class="btn" id="copy" type="button">결과 복사</button>`;
+ else if(s===LAST)f.innerHTML=`<button class="btn ghost" id="reset" type="button">다시 하기</button><a class="btn" href="https://m.petitelinstore.com/views/shop/shopview?iniCategory=1257&amp;thisCategory=1465&amp;pack_content_id=22078" target="_blank" rel="noopener">구경하기</a>`;
  else f.innerHTML=`<button class="btn" id="next" type="button">${s===LAST-1?'결과 보기':'다음'}</button>`;
  window.scrollTo(0,0);
  if(s===0)requestAnimationFrame(fitKid);
@@ -306,7 +304,8 @@ const render=()=>{
 const fitKid=()=>{
  const k=document.querySelector('.kid img');if(!k)return;
  const h1=document.querySelector('.cov h1'),btn=document.querySelector('#foot .btn'),app=document.querySelector('.app');
- const top=h1.getBoundingClientRect().bottom+28,bot=(btn?btn.getBoundingClientRect().top:innerHeight-80)-8;
+ const kb=document.querySelector('.kid'),lift=innerWidth<600?18:0;kb.style.translate=lift?`0 -${lift}px`:'';
+ const top=h1.getBoundingClientRect().bottom+28,bot=(btn?btn.getBoundingClientRect().top:innerHeight-80)-8-lift;
  const want=Math.min(320,app.getBoundingClientRect().width*.66);
  k.style.height=Math.round(Math.max(110,Math.min(want,bot-top)))+'px';
 };

@@ -266,7 +266,7 @@ const result=()=>{
     <div>체내 흡수율 UP<b>rTG형 순도 90%</b></div>
     <div>이유식·분유에 톡톡<b>하루 스포이드 1회</b></div>
    </div>
-   <div class="links"><a class="btn sm" href="https://m.petitelinstore.com/views/shop/shopview?iniCategory=1257&amp;thisCategory=1465&amp;pack_content_id=22078" target="_blank" rel="noopener">제품 보러 가기</a><a class="btn sm ghost" href="https://brand.naver.com/biomela/products/12088575725" target="_blank" rel="noopener">네이버 스토어</a></div>
+   
   </div>
  </div>
 
@@ -294,7 +294,7 @@ const render=()=>{
  const f=$('#foot');
  if(s===0)f.innerHTML=`<button class="btn" id="next" type="button">시작하기</button>`;
  else if(s===1)f.innerHTML=`<button class="btn" id="next" type="button"${st.age?'':' disabled style="opacity:.45"'}>다음</button>`;
- else if(s===LAST)f.innerHTML=`<button class="btn ghost" id="reset" type="button">다시 하기</button><a class="btn" href="https://m.petitelinstore.com/views/shop/shopview?iniCategory=1257&amp;thisCategory=1465&amp;pack_content_id=22078" target="_blank" rel="noopener">구경하기</a>`;
+ else if(s===LAST)f.innerHTML=`<button class="btn ghost" id="reset" type="button">다시 하기</button><a class="btn" href="https://www.petitelinstore.com/views/event/event2?id=5176" target="_blank" rel="noopener">시크릿특가</a>`;
  else f.innerHTML=`<button class="btn" id="next" type="button">${s===LAST-1?'결과 보기':'다음'}</button>`;
  window.scrollTo(0,0);
  if(s===0)requestAnimationFrame(fitKid);

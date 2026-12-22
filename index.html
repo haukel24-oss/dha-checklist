@@ -351,7 +351,7 @@ document.addEventListener('keydown',e=>{
 render();
 }
 </script>
-<button class="fx" id="fx" type="button" aria-expanded="false" aria-controls="fp">Aa 글꼴</button>
+<button class="fx" id="fx" type="button" hidden aria-expanded="false" aria-controls="fp">Aa 글꼴</button>
 <div class="fp" id="fp" hidden><div role="dialog" aria-label="글꼴 편집">
  <header>글꼴 편집 <button type="button" id="fclose" aria-label="닫기">×</button></header>
  <div class="g"><label>본문<select id="f-kr"></select></label>
@@ -395,7 +395,7 @@ $('fcopy').addEventListener('click',async e=>{
  const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요';b.classList.add('on')}catch(err){b.textContent='복사 안 됨'}
  setTimeout(()=>{b.textContent='설정 복사';b.classList.remove('on')},1600);
 });
-if(location.hash==='#fonts')open(true);
+const fxShow=()=>{if(location.hash==="#fonts"){$("fx").hidden=false;open(true)}};fxShow();addEventListener("hashchange",fxShow);
 }
 </script>
 </body>

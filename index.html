@@ -225,7 +225,7 @@ const Q={
  feed:{l:'우리 아기는',q:'요즘 무엇을 먹나요?',o:[['bm','모유'],['fm','분유'],['mix','모유와 분유 둘 다']]}
 };
 const stepsFor=age=>age==='a0'?['feed']:['fish',...(st.a.fish==='0'?[]:['blue']),'hard','now'];
-const SHOP='https://www.petitelinstore.com/views/shop/shopview?iniCategory=&thisCategory=&pack_content_id=22083';
+const SHOP='https://www.petitelinstore.com/views/event/event2?id=5176';
 const shopUrl=ty=>SHOP+'&utm_source=dha_checklist&utm_medium=funnel&utm_campaign=dha_check&utm_content='+ty+'_'+(st.a.hard||'na')+'_'+st.age;
 const track=(name,params)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},params));if(window.gtag)gtag('event',name,params);if(window.fbq){fbq('trackCustom',name,params);const pd={content_name:'우리아이 처음먹는 식물성 오메가3 (단품, 20일 분)',content_ids:['22083'],content_type:'product',value:26000,currency:'KRW'};if(name==='dha_result'&&params.result_type!=='infant')fbq('track','ViewContent',pd);if(name==='dha_buy_click')fbq('track','AddToWishlist',pd)}}catch(e){}};
 const KEY='dha-check-v6';

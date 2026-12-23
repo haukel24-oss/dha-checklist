@@ -85,7 +85,7 @@ body.cv @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50
 
 
 @keyframes dbob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
-.kid{position:absolute;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;isolation:isolate;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.kid{position:absolute;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;isolation:isolate;visibility:hidden}.kid.ready{visibility:visible;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .kid .shd{position:absolute;left:50%;bottom:calc(var(--kh,300px)*-.045);width:calc(var(--kw,240px)*1.02);height:calc(var(--kh,300px)*.15);transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(30,62,6,.3),rgba(30,62,6,.16) 55%,rgba(30,62,6,0));filter:blur(3px)}.kid .shd::after{content:"";position:absolute;left:22%;right:22%;top:30%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(25,52,4,.28),rgba(25,52,4,0));filter:blur(2px)}.kid img{position:relative;height:clamp(120px,calc(100svh - 540px),320px);width:auto;max-width:92%;object-fit:contain}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 body.cv .foot>div{background:transparent}
@@ -391,7 +391,10 @@ addEventListener('resize',fitKid);addEventListener('load',fitKid);addEventListen
 if(window.visualViewport)visualViewport.addEventListener('resize',fitKid);
 if(document.fonts){document.fonts.ready.then(fitKid);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitKid)}
 const kro=window.ResizeObserver?new ResizeObserver(()=>fitKid()):null;
-const watchKid=()=>{const h=document.querySelector('.cov h1'),f=$('#foot');if(kro){kro.disconnect();if(h)kro.observe(h);if(f)kro.observe(f)}[120,400,1000,2000].forEach(t=>setTimeout(fitKid,t))};
+let kidShown=false;
+const showKid=()=>{fitKid();requestAnimationFrame(()=>{fitKid();const kb=document.querySelector('.kid');if(kb)kb.classList.add('ready');kidShown=true})};
+const watchKid=()=>{const kb=document.querySelector('.kid');if(kidShown){if(kb)kb.classList.add('ready')}else{let d=0;const once=()=>{if(!d){d=1;showKid()}};if(document.fonts&&document.fonts.status!=='loaded'){document.fonts.ready.then(()=>requestAnimationFrame(once))}else requestAnimationFrame(()=>requestAnimationFrame(once));setTimeout(once,1200)}
+const h=document.querySelector('.cov h1'),f=$('#foot');if(kro){kro.disconnect();if(h)kro.observe(h);if(f)kro.observe(f)}[120,400,1000,2000].forEach(t=>setTimeout(fitKid,t))};
 const go=s=>{st.step=Math.max(0,Math.min(LASTf(),s));save();render()};
 const syncNext=()=>{const b=$('#next');if(!b)return;const ok=stepOk(st.step);b.disabled=!ok;b.style.opacity=ok?'':'.45'};
 let adv=0;

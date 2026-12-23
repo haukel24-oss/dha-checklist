@@ -294,17 +294,14 @@ const result=()=>{
  else{title='생선으로 먹는 DHA가<br>부족한 편이에요';sub=h==='none'?'생선을 자주 못 먹는다면, 비어 있는 날을 채워 주세요':EMP[h];fill=.2}
  const sell=ty==='mid'||ty==='need';
  const gap=st.age==='a2'&&sell?`<div class="gap">
-  <small>얼마나 부족할까요?</small>
+  <small>1~2세 하루 충분섭취량</small>
   <div class="gr"><span>1~2세 하루 기준</span><b>150mg</b></div>
   <div class="gb"><i style="width:75%"></i></div>
-  <div class="gr"><span>또래 평균 섭취량</span><b>59mg</b></div>
-  <div class="gb"><i class="lo" style="width:29.5%"></i></div>
-  <p class="gh">하루 약 <em>90mg</em>이 비어 있어요</p>
-  <div class="gr pg"><span>바이오메라 12방울</span><b>200mg</b></div>
+  <div class="gr pg" style="margin-top:14px"><span>바이오메라 12방울</span><b>200mg</b></div>
   <div class="gb"><i class="pr" style="width:100%"></i><u style="left:75%"></u></div>
   <p class="gm">생선 못 먹은 날에도<br><b>12방울이면 하루 기준을 넉넉히 채워요</b></p>
   <p class="gs">하루 기준은 '이만큼이면 충분한 양'이지 넘으면 안 되는 상한이 아니에요. 유럽식품안전청(EFSA)은 DHA 하루 1,000mg까지를 영유아를 포함한 모든 연령에 안전한 양으로 봤어요.</p>
-  <p class="src">* 기준: 2025 한국인 영양소 섭취기준 EPA+DHA 충분섭취량<br>* 평균: 12~24개월 유아(모유수유아·영양제 제외), 2010~2015 국민건강영양조사 분석<br>* 안전 섭취량: EFSA 과학적 의견(2012)</p>
+  <p class="src">* 기준: 2025 한국인 영양소 섭취기준 EPA+DHA 충분섭취량<br>* 안전 섭취량: EFSA 과학적 의견(2012)</p>
  </div>`:`<div class="gap">
   <small>${a[1]} 하루 충분섭취량</small>
   <div class="gr"><span>하루 기준</span><b>${a[2]}</b></div>

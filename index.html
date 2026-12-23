@@ -274,7 +274,7 @@ const mine=()=>{const a=st.a,c=[];
  return c.filter(Boolean).map(x=>`<span>${x}</span>`).join('')};
 
 const EMP={fishy:'생선을 뱉는 아이, 식단만으로는 쉽지 않아요',prep:'매번 가시 바르기, 현실적으로 힘들죠',daily:'생선 없는 날이 더 많죠',none:'생선 없는 날만 채워 주면 돼요'};
-const PCOPY={fishy:'생선 대신 이유식·분유에 섞어서',prep:'손질 없이 12방울이면 끝',daily:'하루 12방울, 이유식에 톡톡',none:'생선 없는 날을 위한 12방울'};
+const PCOPY={fishy:'생선 대신 이유식·분유에 섞어서',prep:'손질 없이 12방울이면 끝',daily:'하루 12방울, 분유·이유식에 톡톡',none:'생선 없는 날을 위한 12방울'};
 const REV=[
  ['이유식이랑, 분유에 섞어서 먹이는데 거부감없이 잘 먹어주고 있어서 다행이에요','2026.03.09'],
  ['먹기가 편해요 과일에 한방울씩 똑똑!떨어뜨려준답니다','2025.11.04'],
@@ -303,8 +303,8 @@ const result=()=>{
   <div class="gr pg"><span>바이오메라 12방울</span><b>200mg</b></div>
   <div class="gb"><i class="pr" style="width:100%"></i><u style="left:75%"></u></div>
   <p class="gm">생선 못 먹은 날에도<br><b>12방울이면 하루 기준을 넉넉히 채워요</b></p>
-  <p class="gs">200mg은 구운 고등어 30g에 든 EPA+DHA(약 720mg)의 3분의 1도 안 되는 양이에요.</p>
-  <p class="src">* 기준: 2025 한국인 영양소 섭취기준 EPA+DHA 충분섭취량<br>* 평균: 12~24개월 유아(모유수유아·영양제 제외), 2010~2015 국민건강영양조사 분석<br>* 고등어: 국가표준식품성분표</p>
+  <p class="gs">하루 기준은 '이만큼이면 충분한 양'이지 넘으면 안 되는 상한이 아니에요. 유럽식품안전청(EFSA)은 DHA 하루 1,000mg까지를 영유아를 포함한 모든 연령에 안전한 양으로 봤어요.</p>
+  <p class="src">* 기준: 2025 한국인 영양소 섭취기준 EPA+DHA 충분섭취량<br>* 평균: 12~24개월 유아(모유수유아·영양제 제외), 2010~2015 국민건강영양조사 분석<br>* 안전 섭취량: EFSA 과학적 의견(2012)</p>
  </div>`:`<div class="gap">
   <small>${a[1]} 하루 충분섭취량</small>
   <div class="gr"><span>하루 기준</span><b>${a[2]}</b></div>
@@ -342,7 +342,6 @@ const result=()=>{
     <li><span class="ring" style="--p:90"><b>90%</b></span>5세</li>
     <li><span class="ring" style="--p:100"><b>100%</b></span>성인</li>
    </ol>
-   <p class="src">* 성인 뇌 무게 대비</p>
   </div>
  </div>`;
  const face=sad=>`<i class='${sad?'':'on'}'><svg viewBox='0 0 40 40' aria-hidden='true'><circle cx='20' cy='20' r='17'/><circle cx='14' cy='19' r='1.9' class='e'/><circle cx='26' cy='19' r='1.9' class='e'/><path d='${sad?'M15 28q5-3 10 0':'M14 25q6 5 12 0'}' class='m'/></svg></i>`;
@@ -374,7 +373,7 @@ const render=(keep)=>{
  if(s===0)f.innerHTML=`<button class="btn" id="next" type="button">시작하기</button>`;
  else if(s===L){const ty=typeOf();
   f.innerHTML=ty==='infant'?`<button class="btn" id="reset" type="button">다시 하기</button>`
-  :`<button class="lnk" id="reset" type="button">다시 하기</button><a class="btn" id="buy" href="${shopUrl(ty)}" target="_blank" rel="noopener">${ty==='good'?'하루 섭취량 챙기기':'하루 12방울로 채우기 · 26,000원'}</a>`;
+  :`<button class="lnk" id="reset" type="button">다시 하기</button><a class="btn" id="buy" href="${shopUrl(ty)}" target="_blank" rel="noopener">하루 섭취량 챙기기</a>`;
   track('dha_result',{result_type:ty,age:st.age,hard:st.a.hard||''})}
  else{const ok=stepOk(s);f.innerHTML=`<button class="btn" id="next" type="button"${ok?'':' disabled style="opacity:.45"'}>${s===L-1?'결과 보기':'다음'}</button>`}
  if(!keep)window.scrollTo(0,0);

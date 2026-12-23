@@ -143,9 +143,9 @@ body.cv .foot .btn{background:#fff;border-color:#fff;color:#3f8a12;box-shadow:0 
 .sec .head{margin-bottom:16px}
 .prod{padding:22px 18px 20px;border-radius:24px;background:var(--card);box-shadow:var(--sh);text-align:center}
 .prod .pic{display:block;width:min(100%,260px);height:auto;margin:4px auto 6px}
-.prod .nm2 small{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.prod .nm2 small{display:block;font-size:13px;font-weight:700;color:var(--deep);margin:14px 0 6px}
 .prod .nm2 .l{display:block;font-weight:300;font-size:19px;line-height:1.15}
-.prod .nm2 .b{display:block;font-weight:800;font-size:25px;line-height:1.15;margin-top:0}
+.prod .nm2 .b{display:block;font-weight:800;font-size:25px;line-height:1.15;margin-top:6px}
 .badge{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;background:var(--lime);color:#fff;font-weight:700;font-size:14px}
 .cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .cp div{background:var(--tile);border-radius:18px;padding:14px 10px;font-size:13.5px;color:var(--soft);line-height:1.4}
@@ -323,9 +323,9 @@ const result=()=>{
     <div>하루 12방울에<b>EPA+DHA 200mg</b></div>
     <div>원료<b>미세조류 유래</b></div>
     <div>형태<b>rTG형 오메가3</b></div>
-    <div>먹는 법<b>이유식·분유에</b></div>
+    <div>먹는 법<b>이유식·분유에 톡톡</b></div>
    </div>
-   <div class="price"><b>20일분 26,000원</b><span>5개 세트는 하루 845원</span></div>
+   <div class="price"><b>시크릿 특가 20일분 26,000원</b><span>5개 세트는 하루 845원</span></div>
    <p class="allergy">대두 함유</p>
   </div>
   <div class="rev"><div class="rh"><b>구매 후기</b><span>★ 4.7 · 13건</span></div>${REV.map(r=>`<blockquote>${r[0]}<cite>네이버페이 구매 후기 · ${r[1]}</cite></blockquote>`).join('')}</div>
@@ -335,7 +335,7 @@ const result=()=>{
   <div class="wcard gold">
    <span class="gtag">빠르게 자라는 시기</span>
    <h4>만 2세까지<br>아이 뇌 <em>75%</em>가 형성돼요</h4>
-   <p>DHA는 뇌와 눈 망막을 이루는 주요 지방이에요. 뇌가 빠르게 자라는 영유아 시기엔 꾸준히 챙겨 주세요.</p>
+   <p>DHA는 뇌와 눈 망막을 이루는 주요 지방이에요.<br>뇌가 빠르게 자라는 영유아 시기엔 꾸준히 챙겨 주세요.</p>
    <ol class="tl">
     <li><span class="ring" style="--p:25"><b>25%</b></span>출생</li>
     <li class="hot"><span class="ring" style="--p:75"><b>75%</b></span>2세</li>
@@ -373,7 +373,7 @@ const render=(keep)=>{
  if(s===0)f.innerHTML=`<button class="btn" id="next" type="button">시작하기</button>`;
  else if(s===L){const ty=typeOf();
   f.innerHTML=ty==='infant'?`<button class="btn" id="reset" type="button">다시 하기</button>`
-  :`<button class="lnk" id="reset" type="button">다시 하기</button><a class="btn" id="buy" href="${shopUrl(ty)}" target="_blank" rel="noopener">하루 섭취량 챙기기</a>`;
+  :`<button class="lnk" id="reset" type="button">다시 하기</button><a class="btn" id="buy" href="${shopUrl(ty)}" target="_blank" rel="noopener">시크릿 특가 보기</a>`;
   track('dha_result',{result_type:ty,age:st.age,hard:st.a.hard||''})}
  else{const ok=stepOk(s);f.innerHTML=`<button class="btn" id="next" type="button"${ok?'':' disabled style="opacity:.45"'}>${s===L-1?'결과 보기':'다음'}</button>`}
  if(!keep)window.scrollTo(0,0);

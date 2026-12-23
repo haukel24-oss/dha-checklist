@@ -305,16 +305,9 @@ const result=()=>{
  </div>`:`<div class="gap">
   <small>${a[1]} 하루 충분섭취량</small>
   <div class="gr"><span>하루 기준</span><b>${a[2]}</b></div>
-  ${ty==='infant'?`<p class="gt">${st.a.feed==='fm'?'분유를 고를 땐 DHA가 들어 있는지 확인해 보세요.':'모유 속 DHA는 엄마 식단의 영향을 받아요. 엄마가 등푸른 생선을 주 1~2회 챙겨 드세요.'}</p>`:`<div class="gp"><span>바이오메라 12방울</span><b>EPA+DHA 200mg</b></div>${st.age==='a3'?'<p class="gm"><b>12방울이면 하루 기준을 딱 채워요</b></p>':st.age==='a2'?'<p class="gm"><b>12방울이면 하루 기준을 넉넉히 채워요</b></p>':''}`}
-  <p class="src">* 2025 한국인 영양소 섭취기준</p>
+  ${ty==='infant'?`<p class="gt">${st.a.feed==='fm'?'분유를 고를 땐 DHA가 들어 있는지 확인해 보세요.':'모유 속 DHA는 엄마 식단의 영향을 받아요. 엄마가 등푸른 생선을 주 1~2회 챙겨 드세요.'}</p>`:`<div class="gp"><span>바이오메라 12방울</span><b>EPA+DHA 200mg</b></div>${ty==='good'?'<p class="gm">지금도 하루 기준은 채우고 있어요<br><b>12방울로 더 채워 줘도 괜찮아요</b></p><p class="gs">하루 기준은 \'이만큼이면 충분한 양\'이지 넘으면 안 되는 상한이 아니에요. 유럽식품안전청(EFSA)은 DHA 하루 1,000mg까지를 영유아를 포함한 모든 연령에 안전한 양으로 봤어요.</p>':st.age==='a3'?'<p class="gm"><b>12방울이면 하루 기준을 딱 채워요</b></p>':st.age==='a2'?'<p class="gm"><b>12방울이면 하루 기준을 넉넉히 채워요</b></p>':''}`}
+  <p class="src">* 2025 한국인 영양소 섭취기준${ty==='good'?'<br>* 안전 섭취량: EFSA 과학적 의견(2012)':''}</p>
  </div>`;
- const keep=ty==='good'?`<div class="keep">
-  <small>잘 챙기는 아이도</small>
-  <h4>이런 날엔 DHA가 비어요</h4>
-  <ul><li>아파서 입맛이 없는 날</li><li>외식·여행으로 생선 반찬이 없는 날</li><li>갑자기 생선을 거부하는 시기</li></ul>
-  <p class="kt">일주일로 보면 괜찮아도, 매일 채워지는 건 아니에요.<br>생선 없는 날에도 하루 기준이 흔들리지 않게 챙겨 주세요.</p>
-  ${st.age==='a2'?'<p class="ka">만 3세부터는 하루 기준이 <b>EPA+DHA 200mg</b>으로 올라가요.</p>':st.age==='a1'?'<p class="ka">돌이 지나 유아식으로 바뀌면 <b>모유·분유로 받던 DHA가 줄어요.</b></p>':''}
- </div>`:'';
  const prod=ty==='infant'?'':`<div class="sec">
   ${head('',''
    ,ty==='good'?'생선 없는 날을 위한':'비어 있는 DHA,'
@@ -362,7 +355,7 @@ const result=()=>{
  <div class="verdict"><h3><span class="hl">${title}</span></h3>${sub?`<p>${sub}</p>`:''}</div>
  <div class="mine"><small>내 답변</small><div>${mine()}</div></div>
  ${gap}
- ${keep}${brain}${prod}${proof}
+ ${brain}${prod}${proof}
  <div class="legal"><p>이 체크리스트는 식단을 돌아보는 참고용이에요. 제품은 기타 식용유지가공품이며 대두를 함유해요. 가격은 판매 페이지 기준이며 바뀔 수 있어요.</p></div>
 </div>`;
 };

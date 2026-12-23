@@ -374,7 +374,7 @@ const render=(keep)=>{
   track('dha_result',{result_type:ty,age:st.age,hard:st.a.hard||''})}
  else{const ok=stepOk(s);f.innerHTML=`<button class="btn" id="next" type="button"${ok?'':' disabled style="opacity:.45"'}>${s===L-1?'결과 보기':'다음'}</button>`}
  if(!keep)window.scrollTo(0,0);
- if(s===0)requestAnimationFrame(fitKid);
+ if(s===0){requestAnimationFrame(fitKid);watchKid()}
  const lv=document.getElementById('lvdrop');
  if(lv)requestAnimationFrame(()=>requestAnimationFrame(()=>{lv.style.transform=`translateY(${lv.dataset.y}px)`}));
 };
@@ -387,8 +387,11 @@ const fitKid=()=>{
  k.style.height=Math.round(Math.max(110,Math.min(want,bot-top)))+'px';
  kb.style.setProperty('--kh',k.offsetHeight+'px');kb.style.setProperty('--kw',k.offsetWidth+'px');
 };
-addEventListener('resize',fitKid);
-if(document.fonts)document.fonts.ready.then(fitKid);
+addEventListener('resize',fitKid);addEventListener('load',fitKid);addEventListener('pageshow',fitKid);
+if(window.visualViewport)visualViewport.addEventListener('resize',fitKid);
+if(document.fonts){document.fonts.ready.then(fitKid);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitKid)}
+const kro=window.ResizeObserver?new ResizeObserver(()=>fitKid()):null;
+const watchKid=()=>{const h=document.querySelector('.cov h1'),f=$('#foot');if(kro){kro.disconnect();if(h)kro.observe(h);if(f)kro.observe(f)}[120,400,1000,2000].forEach(t=>setTimeout(fitKid,t))};
 const go=s=>{st.step=Math.max(0,Math.min(LASTf(),s));save();render()};
 const syncNext=()=>{const b=$('#next');if(!b)return;const ok=stepOk(st.step);b.disabled=!ok;b.style.opacity=ok?'':'.45'};
 let adv=0;
